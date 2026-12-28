@@ -1,0 +1,4 @@
+# Remove when SVGO accepts the patched parser and selector releases directly.
+overrides:
+  'svgo@4.1.0>css-what': '8.1.0'
+  'svgo@4.1.0>css-select': '7.0.0'

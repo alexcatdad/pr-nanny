@@ -1,8 +1,7 @@
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
-  site: 'https://alexcatdad.github.io',
-  base: '/pr-nanny',
+  site: 'https://pr-nanny.escu.dev',
   output: 'static',
   build: { format: 'directory' },
 });

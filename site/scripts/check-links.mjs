@@ -21,17 +21,13 @@ for (const page of pages) {
   const anchors = [...html.matchAll(/\b(?:href|src)="([^"]+)"/g)].map((match) => match[1]);
   for (const href of anchors) {
     if (/^(?:https?:|mailto:|tel:|data:)/i.test(href)) continue;
-    const url = new URL(href, `https://local.test/pr-nanny/${relative(root, page)}`);
+    const url = new URL(href, `https://local.test/${relative(root, page)}`);
     if (url.origin !== 'https://local.test') continue;
-    if (url.hash && (url.pathname === '/pr-nanny/' || url.pathname === '/pr-nanny/index.html') && !ids.has(decodeURIComponent(url.hash.slice(1)))) {
+    if (url.hash && (url.pathname === '/' || url.pathname === '/index.html') && !ids.has(decodeURIComponent(url.hash.slice(1)))) {
       issues.push(`${relative(root, page)} -> missing anchor ${url.hash}`);
       continue;
     }
-    if (url.pathname !== '/pr-nanny' && !url.pathname.startsWith('/pr-nanny/')) {
-      issues.push(`${relative(root, page)} -> ${href} (outside the Pages base path)`);
-      continue;
-    }
-    const localPath = decodeURIComponent(url.pathname.replace(/^\/pr-nanny\/?/, ''));
+    const localPath = decodeURIComponent(url.pathname.slice(1));
     const candidate = join(root, localPath);
     try {
       const details = await stat(candidate);
