@@ -21,7 +21,7 @@ Passive GitHub.com pull-request monitor for one account: shows authored and revi
 - `cmd/pr-nanny-helper`, `internal/helper` — backend process and its socket API ([docs/HELPER-API.md](docs/HELPER-API.md)).
 - `internal/{app,core,github,auth,storage,notify,model}` — domain logic, no UI imports.
 - `macos/` — Swift package: `PRNannyNative` (testable logic) and the thin `PRNanny` app target; `macos/Scripts` builds, validates and signs the bundle (helper first, app last).
-- `scripts/`, `build/` — packaging and verification. `site/` — product page (Pages). `docs/` — runbooks and evidence. User-facing product truth lives in `README.md`.
+- `scripts/`, `build/` — packaging and verification. `site/` — product page (Cloudflare Workers). `docs/` — runbooks and evidence. User-facing product truth lives in `README.md`.
 
 ## Build & verify
 
